@@ -83,17 +83,25 @@ export function binaryStarsProject(lang) {
       {
         heading: chinese ? "美术迭代" : "Art iterations",
         body: chinese
-          ? "用三轮上色素材对照角色待机帧和第一章城市背景，再看这些设计如何落到 Unity 关卡中。"
-          : "Compare three colour passes of the idle sprites and Chapter 1 skyline, then see the production artwork in Unity.",
+          ? "对照三轮角色待机素材和三个关卡各自的背景迭代，再看成品在 Unity 中的效果。"
+          : "Compare three passes of the idle sprites and all three level backgrounds, then see the production artwork in Unity.",
       },
       ...[
         ["idle", "角色待机动画", "Character idle animation", "同一动作的三个版本，便于对照红蓝角色的轮廓和逐帧姿态。", "The same action across three passes makes changes to silhouettes and poses easier to see."],
-        ["skyline", "第一章城市背景", "Chapter 1 skyline", "同一关卡的三版背景，便于对照建筑层次、远景配色和整体光线。", "Three versions of the same setting show changes in building layers, distant colours, and lighting."],
       ].map(([file, zhTitle, enTitle, zhBody, enBody]) => ({
         heading: chinese ? zhTitle : enTitle,
         body: chinese ? zhBody : enBody,
         comparison: true,
-        items: [1, 2, 3].map(version => [`${file}-v${version}.png`, `V${version}`]),
+        items: [
+          [`${file}-v1.png`, "V1"],
+          [`${file}-v2.png`, "V2"],
+          ["idle-v3-red.png", "V3", null, "idle-v3-blue.png"],
+        ],
+      })),
+      ...[1, 2, 3].map(level => ({
+        heading: chinese ? `关卡 ${level} · 背景迭代` : `Level ${level} · Background iterations`,
+        comparison: true,
+        items: [1, 2, 3].map(version => [`level-${level}-v${version}.png`, `V${version}`]),
       })),
       {
         heading: chinese ? "关卡组件" : "Level components",
@@ -139,13 +147,23 @@ export function BinaryStarsCaseStudy({ project, assetPath }) {
           <h3>{heading}</h3>
           {body && <p className="binary-case-copy">{body}</p>}
           {items && <div className={fullWidth ? "binary-case-board" : `case-image-grid${comparison ? " binary-iteration-grid" : ""}${compact ? " binary-compact-grid" : ""}${referenceGallery ? " binary-reference-grid" : ""}`}>
-            {items.map(([file, label, note]) => {
+            {items.map(([file, label, note, pairedFile]) => {
               const src = assetPath(`/binary-stars/${file}`)
               return (
                 <figure className={`case-image${file.startsWith("chapter-1-gameplay") ? " binary-focus-shot" : ""}${file === "Chapter02-applied.png" ? " binary-wide-shot" : ""}`} key={file}>
-                  <a href={src} target="_blank" rel="noreferrer">
-                    <img src={src} alt={label} loading="lazy" decoding="async" />
-                  </a>
+                  {pairedFile ? (
+                    <div className="binary-sprite-pair">
+                      {[file, pairedFile].map((sprite, index) => (
+                        <a key={sprite} href={assetPath(`/binary-stars/${sprite}`)} target="_blank" rel="noreferrer">
+                          <img src={assetPath(`/binary-stars/${sprite}`)} alt={`${label} · P${index + 1}`} loading="lazy" decoding="async" />
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <a href={src} target="_blank" rel="noreferrer">
+                      <img className={file.startsWith("idle-v") ? "binary-pixel-preview" : undefined} src={src} alt={label} loading="lazy" decoding="async" />
+                    </a>
+                  )}
                   <figcaption>
                     <strong>{label}</strong>
                     {note && <p className="binary-figure-note">{note}</p>}

@@ -186,3 +186,15 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
+.binary-case-study .binary-sprite-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.binary-case-study .binary-sprite-pair img {
+  border: 0;
+}
+
+.binary-case-study .binary-pixel-preview {
+  image-rendering: pixelated;
+}

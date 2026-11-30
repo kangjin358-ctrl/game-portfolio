@@ -77,3 +77,32 @@
   background-color: #e7f4ff;
   color: #174b75;
 }
+.modal-binary-stars .binary-case-study {
+  margin-top: 36px;
+}
+
+.modal-binary-stars .binary-case-study > section {
+  padding: 24px 0;
+}
+
+.binary-case-study > section > h3 {
+  margin: 0 0 10px;
+  color: #174b75;
+}
+
+.binary-case-copy {
+  max-width: 72ch;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.binary-case-study .case-image-grid,
+.binary-case-board {
+  margin-top: 14px;
+}
+
+.binary-case-board img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

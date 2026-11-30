@@ -44,3 +44,36 @@
 /* Refined project typography */
 .projects .section-heading h2{font-size:clamp(38px,4vw,62px)}.projects .projects-subtitle{font-size:.48em}.projects .section-heading>p{max-width:440px;font-size:12px;line-height:1.65}.project-info>span{font-size:11px;line-height:1.45;letter-spacing:.12em}.project-meta{font-size:8px}
 @media(max-width:850px){.projects .section-heading h2{font-size:clamp(36px,10vw,52px)}.project-info>span{font-size:10px}}
+.modal.modal-binary-stars {
+  background: radial-gradient(ellipse at top right, #acd6ef, transparent 55%), #d6e7f4;
+  color: #142c43;
+}
+
+.modal-binary-stars h2,
+.modal.modal-binary-stars .kicker,
+.modal-binary-stars .credit-role {
+  color: #174b75;
+}
+
+.modal-binary-stars .modal-type,
+.modal-binary-stars .case-grid p,
+.modal-binary-stars .case-image figcaption {
+  color: #36546d;
+}
+
+.modal-binary-stars .case-study,
+.modal-binary-stars .case-study > section,
+.modal-binary-stars .team-contributions,
+.modal-binary-stars .case-grid article {
+  border-color: #91adc4;
+}
+
+.modal-binary-stars .case-grid article {
+  background-color: #edf7ff80;
+}
+
+.modal-binary-stars .modal-close {
+  border-color: #174b75;
+  background-color: #e7f4ff;
+  color: #174b75;
+}

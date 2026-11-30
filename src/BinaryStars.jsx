@@ -8,7 +8,7 @@ export function binaryStarsProject(lang) {
   return {
     id: "binary-stars",
     title: "BINARY STARS",
-    cover: "/binary-stars/cover.png",
+    cover: "/binary-stars/cover-textless.png",
     video: videos.gameplay,
     detailVideo: videos.detail,
     type: chinese ? "双人合作平台游戏 · Game Jam" : "Two-player co-op platformer · Game Jam",

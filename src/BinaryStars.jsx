@@ -15,6 +15,11 @@ export function binaryStarsProject(lang) {
     detailVideo: videos.detail,
     portfolioHeading: chinese ? "Figma 作品集排版" : "Figma portfolio layout",
     portfolioLink: chinese ? "在 Figma 打开原始排版 ↗" : "Open the original layout in Figma ↗",
+    portfolioHint: chinese ? "点击排版图查看原尺寸。" : "Click a board to view it full size.",
+    portfolioBoards: [
+      ["portfolio-inspiration.png", chinese ? "游戏灵感" : "Gameplay and visual references"],
+      ["portfolio-art.png", chinese ? "美术贡献与三轮迭代" : "Art contribution and three iterations"],
+    ],
     type: chinese ? "双人合作平台游戏 · Game Jam" : "Two-player co-op platformer · Game Jam",
     role: chinese ? "角色美术、动画与关卡素材" : "Character Art, Animation & Level Assets",
     tools: "Unity · Figma · Procreate",
@@ -184,8 +189,22 @@ export function BinaryStarsCaseStudy({ project, assetPath }) {
           </div>}
         </section>
       ))}
-      <section>
-        <h3>{project.portfolioHeading}</h3>
+      <section className="nexus-boards" aria-label={project.portfolioHeading}>
+        <div className="nexus-boards-heading">
+          <span className="kicker">{project.portfolioHeading}</span>
+          <p>{project.portfolioHint}</p>
+        </div>
+        {project.portfolioBoards.map(([file, label]) => {
+          const src = assetPath(`/binary-stars/${file}`)
+          return (
+            <figure key={file}>
+              <a href={src} target="_blank" rel="noreferrer">
+                <img src={src} alt={label} loading="lazy" decoding="async" />
+              </a>
+              <figcaption>{label}</figcaption>
+            </figure>
+          )
+        })}
         <a href={figmaPortfolio} target="_blank" rel="noreferrer">{project.portfolioLink}</a>
       </section>
     </div>

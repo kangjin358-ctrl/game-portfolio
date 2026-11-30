@@ -26,8 +26,11 @@ export function binaryStarsProject(lang) {
     portfolioLink: chinese ? "在 Figma 打开原始排版 ↗" : "Open the original layout in Figma ↗",
     portfolioHint: chinese ? "点击排版图查看原尺寸。" : "Click a board to view it full size.",
     portfolioBoards: [
-      ["portfolio-inspiration.png", chinese ? "游戏灵感" : "Gameplay and visual references"],
-      ["portfolio-art.png", chinese ? "美术贡献与三轮迭代" : "Art contribution and three iterations"],
+      ["portfolio-01-overview.png", chinese ? "项目概览" : "Project overview"],
+      ["portfolio-02-inspiration.png", chinese ? "灵感与参考" : "Inspiration & references"],
+      ["portfolio-03-mechanics.png", chinese ? "游戏机制与流程" : "Game mechanics & flow"],
+      ["portfolio-04-art.png", chinese ? "美术贡献" : "Art contribution"],
+      ["portfolio-05-playtesting.png", chinese ? "试玩与反馈" : "Playtesting & feedback"],
     ],
     type: chinese ? "双人合作平台游戏 · Game Jam" : "Two-player co-op platformer · Game Jam",
     role: chinese ? "角色美术、动画与关卡素材" : "Character Art, Animation & Level Assets",

@@ -110,3 +110,8 @@
   margin: 6px 0 0;
   line-height: 1.5;
 }
+@media (min-width: 840px) {
+  .binary-case-study .binary-iteration-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

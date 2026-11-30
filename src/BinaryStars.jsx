@@ -44,7 +44,7 @@ export function binaryStarsProject(lang) {
       {
         heading: chinese ? "游戏介绍" : "Game overview",
         fullWidth: true,
-        items: [["cover-textless.png", chinese ? "红、蓝角色与城市屋顶" : "The red and blue characters on the city rooftops"]],
+        items: [["HowToPlay-applied.png", chinese ? "Unity 实机画面 · 教学关" : "Unity gameplay capture · Tutorial"]],
         body: chinese
           ? "BINARY STARS 是一款为 Game Jam 制作的同屏双人平台游戏。两名玩家分别控制红、蓝角色，共享一条生命。城市屋顶之间的落差与间隙，让两人必须把彼此的站位纳入每次移动的计划。"
           : "BINARY STARS is a same-screen co-op platformer made for a game jam. Players control the red and blue characters and share one life. Gaps and changes in height across the city rooftops make each player's position part of the other's route.",
@@ -74,21 +74,33 @@ export function binaryStarsProject(lang) {
         ],
       },
       {
-        heading: chinese ? "角色动画与美术贡献" : "Character animation and art contribution",
+        heading: chinese ? "美术迭代" : "Art iterations",
         body: chinese
-          ? "用红蓝配色区分两个角色，让玩家在深色背景上能快速找到自己和搭档。三轮草图分别探索了角色轮廓、屋顶背景和平台组件，下面保留了第三轮草图和第二版角色动画。"
-          : "Red and blue silhouettes help players track themselves and their partner against the dark city. Three rounds of pencil studies explored character shapes, rooftop backgrounds, and platform components. The gallery shows the third round alongside the second character animation pass.",
-        items: [
-          ["animation.png", chinese ? "第二版角色动画" : "V2 character animation", chinese ? "角色动作以连续帧展示，便于对照动作变化。" : "The frame sequence shows how the character pose changes through the animation."],
-          ["v3-characters.png", chinese ? "角色草图" : "Character studies", chinese ? "用头部造型与轮廓区分两个角色。" : "Head shapes and silhouettes distinguish the two characters."],
-          ["v3-backgrounds.png", chinese ? "场景草图" : "Background studies", chinese ? "用远近建筑层次探索屋顶关卡的城市背景。" : "Building layers explore depth behind the rooftop play space."],
-          ["v3-components.png", chinese ? "平台组件草图" : "Platform component studies", chinese ? "整理构成屋顶关卡的平台和场景组件。" : "The studies document the platforms and props that make up the rooftops."],
-        ],
+          ? "把三轮探索按角色、背景和组件并排对照，再看这些设计如何落到 Unity 的实际关卡中。"
+          : "Compare the three passes for characters, backgrounds, and components, then see the production artwork in the Unity levels.",
       },
+      ...[
+        ["characters", "角色与动作", "Characters and movement", "从角色造型到动作分解，对照轮廓与姿态的变化。", "Compare silhouette and pose from character concepts through to movement studies."],
+        ["backgrounds", "城市背景", "City backgrounds", "对照三轮城市轮廓和建筑层次，观察前景平台与远景的区分。", "Compare skyline shapes and building layers across the three passes."],
+        ["components", "平台与交互组件", "Platforms and interactive components", "对照关卡物件的造型，最后一轮集中展示屋顶、栏杆和管道组件。", "Compare level-object shapes through to the rooftop platforms, railings, and pipes in the third pass."],
+      ].map(([file, zhTitle, enTitle, zhBody, enBody]) => ({
+        heading: chinese ? zhTitle : enTitle,
+        body: chinese ? zhBody : enBody,
+        comparison: true,
+        items: [1, 2, 3].map(version => [`v${version}-${file}.png`, `V${version}`]),
+      })),
       {
-        heading: chinese ? "Figma 作品集排版" : "Figma portfolio layout",
-        body: chinese ? "原稿把玩法概览、个人贡献和团队名单集中在一页。" : "The original board brings the gameplay overview, individual contributions, and team credits together on one page.",
-        boardLink: chinese ? "查看 Figma 排版稿原图 ↗" : "View the original Figma layout ↗",
+        heading: chinese ? "成品美术与实机效果" : "Production art and gameplay captures",
+        body: chinese
+          ? "红蓝角色动画、城市前景组件和交互物件已导入 Unity。第一章截图展示了固定锚点、按钮、红色机关平台与存档灯柱，第二章截图展示场景整体效果。"
+          : "The red and blue character animations, foreground art, and interactive props were integrated into Unity. Chapter 1 captures show the anchor, button, red moving platform, and checkpoint lamp. Chapter 2 shows the wider environment.",
+        items: [
+          ["run-frames.png", chinese ? "成品角色 · 跑步逐帧" : "Production character art · Run frames"],
+          ["anchor.png", chinese ? "成品组件 · 固定锚点" : "Production prop · Fixed anchor"],
+          ["Chapter01-anchor.png", chinese ? "第一章实机 · 锚点" : "Chapter 1 capture · Anchor"],
+          ["Chapter01-interactives.png", chinese ? "第一章实机 · 机关与存档点" : "Chapter 1 capture · Interactive props and checkpoint"],
+          ["Chapter02-applied.png", chinese ? "第二章实机 · 城市场景" : "Chapter 2 capture · City environment"],
+        ],
       },
     ],
   }
@@ -97,12 +109,11 @@ export function binaryStarsProject(lang) {
 export function BinaryStarsCaseStudy({ project, assetPath }) {
   return (
     <div className="case-study binary-case-study">
-      {project.sections.map(({ heading, body, items, fullWidth, boardLink }) => (
+      {project.sections.map(({ heading, body, items, fullWidth, comparison }) => (
         <section key={heading}>
           <h3>{heading}</h3>
           {body && <p className="binary-case-copy">{body}</p>}
-          {boardLink && <p><a href={assetPath("/binary-stars/board.png")} target="_blank" rel="noreferrer">{boardLink}</a></p>}
-          {items && <div className={fullWidth ? "binary-case-board" : "case-image-grid"}>
+          {items && <div className={fullWidth ? "binary-case-board" : `case-image-grid${comparison ? " binary-iteration-grid" : ""}`}>
             {items.map(([file, label, note]) => {
               const src = assetPath(`/binary-stars/${file}`)
               return (

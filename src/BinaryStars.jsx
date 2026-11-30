@@ -1,6 +1,6 @@
 const videos = {
-  gameplay: "",
-  detail: "",
+  gameplay: "https://youtu.be/ANIkwfPfcKQ",
+  detail: "https://youtu.be/9kNwXgHKpcw",
 }
 
 export function binaryStarsProject(lang) {

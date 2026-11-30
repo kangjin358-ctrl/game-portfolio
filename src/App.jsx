@@ -19,7 +19,7 @@ const prefixAssetPaths = value => {
 }
 
 const zh={
-  "PROJECT VIDEO":"项目视频",
+  "PLAYTEST & INTERVIEW":"试玩与访谈",
   "Psychological Horror Game":"心理恐怖游戏","UI/UX & Game Designer":"UI/UX 与游戏设计师","Open-world Exploration & Comedy Game":"开放世界探索喜剧游戏","Level Designer":"关卡设计师","Auction & Bluffing Board Game":"拍卖与诈唬桌游","Game & System Designer":"游戏与系统设计师","AR Tactical Strategy Game":"AR 战术策略游戏","Game Designer & Programmer":"游戏设计师与程序员",
   "A first-person psychological horror prototype set inside a shifting house. Players search for five missing objects, read changes in light and sound, and evade a roaming presence while trying to break an endless spatial loop.":"一款发生在不断变化住宅中的第一人称心理恐怖原型。玩家需要寻找五件遗失物品，从光线与声音的变化中判断危险，并躲避游荡的存在，尝试打破无尽的空间循环。",
   "A 3–4 player antique auction game built around hidden authenticity, inspection, bluffing and changing market trends.":"一款支持 3–4 人的古董拍卖桌游，核心围绕隐藏真伪、鉴定、诈唬与不断变化的市场趋势。",
@@ -214,7 +214,7 @@ function ProjectModal({project,close,tr}){
   useEffect(()=>{const escape=e=>e.key==="Escape"&&close();addEventListener("keydown",escape);return()=>removeEventListener("keydown",escape)},[close])
   const detailVideos = project.id === "hammer" ? [] : [
     { url: project.video, label: "GAMEPLAY VIDEO" },
-    { url: project.detailVideo, label: "PROJECT VIDEO" },
+    { url: project.detailVideo, label: "PLAYTEST & INTERVIEW" },
   ].filter(({ url }) => url)
   return <div className="modal-backdrop" onMouseDown={close}><article className={`modal modal-${project.id}`} onMouseDown={e=>e.stopPropagation()}>
     <button className="modal-close" onClick={close} aria-label="Close project">×</button><span className="kicker">{project.role} · {project.year}</span>

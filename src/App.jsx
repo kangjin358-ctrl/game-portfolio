@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { binaryStarsProject, BinaryStarsCaseStudy } from "./BinaryStars.jsx"
 
 function videoEmbedSrc(url, preview = false) {
   const videoId = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/))([^?&/]+)/)?.[1]
@@ -18,6 +19,7 @@ const prefixAssetPaths = value => {
 }
 
 const zh={
+  "PROJECT VIDEO":"项目视频",
   "Psychological Horror Game":"心理恐怖游戏","UI/UX & Game Designer":"UI/UX 与游戏设计师","Open-world Exploration & Comedy Game":"开放世界探索喜剧游戏","Level Designer":"关卡设计师","Auction & Bluffing Board Game":"拍卖与诈唬桌游","Game & System Designer":"游戏与系统设计师","AR Tactical Strategy Game":"AR 战术策略游戏","Game Designer & Programmer":"游戏设计师与程序员",
   "A first-person psychological horror prototype set inside a shifting house. Players search for five missing objects, read changes in light and sound, and evade a roaming presence while trying to break an endless spatial loop.":"一款发生在不断变化住宅中的第一人称心理恐怖原型。玩家需要寻找五件遗失物品，从光线与声音的变化中判断危险，并躲避游荡的存在，尝试打破无尽的空间循环。",
   "A 3–4 player antique auction game built around hidden authenticity, inspection, bluffing and changing market trends.":"一款支持 3–4 人的古董拍卖桌游，核心围绕隐藏真伪、鉴定、诈唬与不断变化的市场趋势。",
@@ -210,12 +212,22 @@ function DogCaseStudy({project,tr}){
 
 function ProjectModal({project,close,tr}){
   useEffect(()=>{const escape=e=>e.key==="Escape"&&close();addEventListener("keydown",escape);return()=>removeEventListener("keydown",escape)},[close])
+  const detailVideo = project.detailVideo ?? project.video
   return <div className="modal-backdrop" onMouseDown={close}><article className={`modal modal-${project.id}`} onMouseDown={e=>e.stopPropagation()}>
     <button className="modal-close" onClick={close} aria-label="Close project">×</button><span className="kicker">{project.role} · {project.year}</span>
     {project.logo?<img className="modal-logo" src={project.logo} alt="Before the Hammer Falls"/>:<h2>{project.title}</h2>}
     <p className="modal-type">{project.type}</p><p className="modal-lead">{project.description}</p><ToolIcons tools={project.tools}/>
-    {project.video&&project.id!=="hammer"&&<section className="project-video"><span className="kicker">{tr("GAMEPLAY VIDEO")}</span><div className="video-frame"><iframe src={videoEmbedSrc(project.video)} title={`${project.title} gameplay video`} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div><a href={project.video} target="_blank" rel="noreferrer">{tr("Watch on YouTube ↗")}</a></section>}
+    {detailVideo && project.id !== "hammer" && (
+      <section className="project-video">
+        <span className="kicker">{tr(project.id === "binary-stars" ? "PROJECT VIDEO" : "GAMEPLAY VIDEO")}</span>
+        <div className="video-frame">
+          <iframe src={videoEmbedSrc(detailVideo)} title={`${project.title} video`} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+        </div>
+        <a href={detailVideo} target="_blank" rel="noreferrer">{tr("Watch on YouTube ↗")}</a>
+      </section>
+    )}
     <h3>{tr("My contribution")}</h3><ul>{project.contributions.map(item=><li key={item}>{item}</li>)}</ul>
+    {project.id === "binary-stars" && <BinaryStarsCaseStudy project={project} assetPath={assetPath} />}
     {project.teamContributions&&<section className="team-contributions"><span className="kicker">{tr("TEAM CONTRIBUTIONS")}</span><div className="case-grid">{project.teamContributions.map(item=><article key={item.name}><span className="credit-role">{item.role}</span><h4>{item.name}</h4><p>{item.text}</p></article>)}</div></section>}
     {project.id==="dog"?<DogCaseStudy project={project} tr={tr}/>:project.challenge&&<div className="case-study">
       <section className="case-highlight"><span className="kicker">{tr("THE DESIGN CHALLENGE")}</span><p>{project.challenge}</p></section>
@@ -247,7 +259,7 @@ export default function App(){
     if(project.id==="dog") return {...project,type:tr("OPEN-WORLD EXPLORATION & COMEDY GAME · TEAM PROJECT · LEVEL DESIGN")}
     if(project.id==="hammer") return {...project,title:"BEFORE THE HAMMER FALLS"}
     return project
-  }).map(prefixAssetPaths)
+  }).concat(binaryStarsProject(lang)).map(prefixAssetPaths)
   const previewVideoSrc=url=>{
     return videoEmbedSrc(url, true)
   }

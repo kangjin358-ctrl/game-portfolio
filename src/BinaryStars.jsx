@@ -43,6 +43,8 @@ export function binaryStarsProject(lang) {
     sections: [
       {
         heading: chinese ? "游戏介绍" : "Game overview",
+        fullWidth: true,
+        items: [["cover-textless.png", chinese ? "红、蓝角色与城市屋顶" : "The red and blue characters on the city rooftops"]],
         body: chinese
           ? "BINARY STARS 是一款为 Game Jam 制作的同屏双人平台游戏。两名玩家分别控制红、蓝角色，共享一条生命。城市屋顶之间的落差与间隙，让两人必须把彼此的站位纳入每次移动的计划。"
           : "BINARY STARS is a same-screen co-op platformer made for a game jam. Players control the red and blue characters and share one life. Gaps and changes in height across the city rooftops make each player's position part of the other's route.",
@@ -65,10 +67,10 @@ export function binaryStarsProject(lang) {
           ? "《森林冰火人》的颜色区分让两名玩家容易辨认各自的角色。《毛线小精灵 2》用一根线把搭档变成可以借力的支点，启发了角色间的推拉配合。美术参考了《死亡细胞》清晰的平台轮廓，以及《空洞骑士》泪水之城的冷色光线与层叠建筑。"
           : "Fireboy and Watergirl uses colour to distinguish the two players, while Unravel Two turns a partner into an anchor through its shared thread. For the city artwork, Dead Cells informed the clear platform silhouettes, and Hollow Knight's City of Tears informed the cool lighting and layered architecture.",
         items: [
-          ["forest-temple.png", "Fireboy and Watergirl: The Forest Temple"],
-          ["unravel-two.jpg", "Unravel Two"],
-          ["dead-cells.jpg", "Dead Cells"],
-          ["hollow-knight.jpg", "Hollow Knight"],
+          ["forest-temple.png", "Fireboy and Watergirl: The Forest Temple", chinese ? "用颜色提示两位玩家各自的路线与任务。" : "Colour coding gives each player a distinct route and job."],
+          ["unravel-two.jpg", "Unravel Two", chinese ? "共享线绳让两位玩家轮流成为对方的支点。" : "The shared thread lets either player anchor the other."],
+          ["dead-cells.jpg", "Dead Cells", chinese ? "前景平台与远处建筑分层，帮助玩家辨认落脚点。" : "Distinct foreground edges separate safe footing from the skyline."],
+          ["hollow-knight.jpg", "Hollow Knight", chinese ? "冷色灯光和层叠建筑衬出角色轮廓。" : "Cool lighting and layered buildings frame the character silhouette."],
         ],
       },
       {
@@ -77,19 +79,16 @@ export function binaryStarsProject(lang) {
           ? "用红蓝配色区分两个角色，让玩家在深色背景上能快速找到自己和搭档。三轮草图分别探索了角色轮廓、屋顶背景和平台组件，下面保留了第三轮草图和第二版角色动画。"
           : "Red and blue silhouettes help players track themselves and their partner against the dark city. Three rounds of pencil studies explored character shapes, rooftop backgrounds, and platform components. The gallery shows the third round alongside the second character animation pass.",
         items: [
-          ["art.png", chinese ? "美术贡献总览" : "Art contribution overview"],
-          ["animation.png", chinese ? "第二版角色动画" : "V2 character animation"],
-          ["v3-characters.png", chinese ? "角色草图" : "Character studies"],
-          ["v3-backgrounds.png", chinese ? "场景草图" : "Background studies"],
-          ["v3-components.png", chinese ? "平台组件草图" : "Platform component studies"],
+          ["animation.png", chinese ? "第二版角色动画" : "V2 character animation", chinese ? "角色动作以连续帧展示，便于对照动作变化。" : "The frame sequence shows how the character pose changes through the animation."],
+          ["v3-characters.png", chinese ? "角色草图" : "Character studies", chinese ? "用头部造型与轮廓区分两个角色。" : "Head shapes and silhouettes distinguish the two characters."],
+          ["v3-backgrounds.png", chinese ? "场景草图" : "Background studies", chinese ? "用远近建筑层次探索屋顶关卡的城市背景。" : "Building layers explore depth behind the rooftop play space."],
+          ["v3-components.png", chinese ? "平台组件草图" : "Platform component studies", chinese ? "整理构成屋顶关卡的平台和场景组件。" : "The studies document the platforms and props that make up the rooftops."],
         ],
       },
       {
         heading: chinese ? "Figma 作品集排版" : "Figma portfolio layout",
-        fullWidth: true,
-        items: [
-          ["board.png", chinese ? "项目排版稿" : "Portfolio draft"],
-        ],
+        body: chinese ? "原稿把玩法概览、个人贡献和团队名单集中在一页。" : "The original board brings the gameplay overview, individual contributions, and team credits together on one page.",
+        boardLink: chinese ? "查看 Figma 排版稿原图 ↗" : "View the original Figma layout ↗",
       },
     ],
   }
@@ -98,19 +97,23 @@ export function binaryStarsProject(lang) {
 export function BinaryStarsCaseStudy({ project, assetPath }) {
   return (
     <div className="case-study binary-case-study">
-      {project.sections.map(({ heading, body, items, fullWidth }) => (
+      {project.sections.map(({ heading, body, items, fullWidth, boardLink }) => (
         <section key={heading}>
           <h3>{heading}</h3>
           {body && <p className="binary-case-copy">{body}</p>}
+          {boardLink && <p><a href={assetPath("/binary-stars/board.png")} target="_blank" rel="noreferrer">{boardLink}</a></p>}
           {items && <div className={fullWidth ? "binary-case-board" : "case-image-grid"}>
-            {items.map(([file, label]) => {
+            {items.map(([file, label, note]) => {
               const src = assetPath(`/binary-stars/${file}`)
               return (
                 <figure className="case-image" key={file}>
                   <a href={src} target="_blank" rel="noreferrer">
                     <img src={src} alt={label} loading="lazy" decoding="async" />
                   </a>
-                  <figcaption>{label}</figcaption>
+                  <figcaption>
+                    <strong>{label}</strong>
+                    {note && <p className="binary-figure-note">{note}</p>}
+                  </figcaption>
                 </figure>
               )
             })}

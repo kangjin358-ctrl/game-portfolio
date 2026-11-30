@@ -10,6 +10,8 @@ const actionLoops = {
   "action-v1-run.png": { frames: 8, width: 396, height: 156, duration: 0.8 },
   "action-v2-idle.png": { frames: 2, width: 138, height: 168, duration: 0.7 },
   "action-v2-run.png": { frames: 4, width: 274, height: 168, duration: 0.5 },
+  "action-v2-jump.png": { frames: 1, width: 66, height: 168 },
+  "action-v2-fall.png": { frames: 1, width: 66, height: 168 },
 }
 
 export function binaryStarsProject(lang) {
@@ -105,8 +107,6 @@ export function binaryStarsProject(lang) {
       ...[1, 2].map(version => ({
         heading: chinese ? `V${version} 角色动作` : `V${version} character animations`,
         body: chinese ? "待机和跑步循环播放，点击可查看原始帧序列。" : "Idle and run loop automatically. Click a preview to inspect the original frames.",
-        comparison: true,
-        compact: true,
         items: [
           ["idle", "待机", "Idle"],
           ["run", "跑步", "Run"],
@@ -114,7 +114,8 @@ export function binaryStarsProject(lang) {
         ].map(([action, zh, en]) => {
           const file = `action-v${version}-${action}.png`
           const name = chinese ? zh : en
-          return [file, actionLoops[file] ? name : (chinese ? `${name} · 单帧姿势` : `${name} · Single pose`)]
+          const frames = actionLoops[file].frames
+          return [file, chinese ? `${name} · ${frames} 帧` : `${name} · ${frames} ${frames === 1 ? "frame" : "frames"}`]
         }),
       })),
       {
@@ -176,13 +177,19 @@ export function BinaryStarsCaseStudy({ project, assetPath }) {
                 <figure className={`case-image${file.startsWith("chapter-1-gameplay") ? " binary-focus-shot" : ""}${file === "Chapter02-applied.png" ? " binary-wide-shot" : ""}`} key={file}>
                   {loop ? (
                     <a href={src} target="_blank" rel="noreferrer" aria-label={label}>
-                      <div className="binary-action-loop" style={{
-                        aspectRatio: `${loop.width / loop.frames} / ${loop.height}`,
-                        backgroundImage: `url("${src}")`,
-                        backgroundSize: `${loop.frames * 100}% 100%`,
-                        animationTimingFunction: `steps(${loop.frames}, jump-none)`,
-                        animationDuration: `${loop.duration}s`,
-                      }} />
+                      <div className="binary-action-panel">
+                        {[0, 100].map(row => (
+                          <div key={row} className={loop.frames > 1 ? "binary-action-loop" : "binary-action-pose"} style={{
+                            "--sprite-row": `${row}%`,
+                            "--sprite-width": `${104 * loop.width / (loop.frames * loop.height)}cqw`,
+                            aspectRatio: `${loop.width / loop.frames} / ${loop.height / 2}`,
+                            backgroundImage: `url("${src}")`,
+                            backgroundSize: `${loop.frames * 100}% 200%`,
+                            animationTimingFunction: loop.frames > 1 ? `steps(${loop.frames}, jump-none)` : undefined,
+                            animationDuration: loop.duration ? `${loop.duration}s` : undefined,
+                          }} />
+                        ))}
+                      </div>
                     </a>
                   ) : file.endsWith(".gif") ? (
                     <div className="binary-animation-preview">

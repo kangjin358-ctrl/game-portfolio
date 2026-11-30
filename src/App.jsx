@@ -227,8 +227,24 @@ function ProjectModal({project,close,tr}){
       </section>
     )}
     <h3>{tr("My contribution")}</h3><ul>{project.contributions.map(item=><li key={item}>{item}</li>)}</ul>
+    {project.teamContributions && (
+      <section className="team-contributions">
+        <span className="kicker">{tr("TEAM CONTRIBUTIONS")}</span>
+        <div className="case-grid">
+          {project.teamContributions.map(item => (
+            <article key={item.name}>
+              <span className="credit-role">{item.role}</span>
+              <h4>{item.name}</h4>
+              <p>{item.text ?? item.contribution}</p>
+              {item.email && (
+                <a style={{ overflowWrap: "anywhere", color: "inherit" }} href={`mailto:${item.email}`}>{item.email}</a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
     {project.id === "binary-stars" && <BinaryStarsCaseStudy project={project} assetPath={assetPath} />}
-    {project.teamContributions&&<section className="team-contributions"><span className="kicker">{tr("TEAM CONTRIBUTIONS")}</span><div className="case-grid">{project.teamContributions.map(item=><article key={item.name}><span className="credit-role">{item.role}</span><h4>{item.name}</h4><p>{item.text}</p></article>)}</div></section>}
     {project.id==="dog"?<DogCaseStudy project={project} tr={tr}/>:project.challenge&&<div className="case-study">
       <section className="case-highlight"><span className="kicker">{tr("THE DESIGN CHALLENGE")}</span><p>{project.challenge}</p></section>
       <section><span className="kicker">{tr("DESIGN GOALS")}</span><div className="numbered-list">{project.goals.map((item,index)=><div key={item}><span>{String(index+1).padStart(2,"0")}</span><p>{item}</p></div>)}</div></section>

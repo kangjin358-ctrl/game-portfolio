@@ -20,8 +20,7 @@ export function binaryStarsProject(lang) {
     contributions: chinese
       ? ["制作角色美术与动画", "制作关卡美术素材", "设计早期界面概念，最终版本未采用"]
       : ["Created character artwork and animations.", "Produced level art assets.", "Designed early UI concepts that were cut from the final build."],
-    teamLabel: chinese ? "团队分工与联系" : "Team contributions & contact",
-    team: [
+    teamContributions: [
       {
         name: "Jin Kang",
         role: chinese ? "游戏美术" : "Game Art",
@@ -80,19 +79,6 @@ export function binaryStarsProject(lang) {
 export function BinaryStarsCaseStudy({ project, assetPath }) {
   return (
     <div className="case-study">
-      <section className="team-contributions">
-        <h3>{project.teamLabel}</h3>
-        <div className="case-grid">
-          {project.team.map(({ name, role, contribution, email }) => (
-            <article key={email}>
-              <span className="credit-role">{role}</span>
-              <h4>{name}</h4>
-              <p>{contribution}</p>
-              <a style={{ overflowWrap: "anywhere", color: "inherit" }} href={`mailto:${email}`}>{email}</a>
-            </article>
-          ))}
-        </div>
-      </section>
       {project.sections.map(({ heading, items }) => (
         <section key={heading}>
           <h3>{heading}</h3>

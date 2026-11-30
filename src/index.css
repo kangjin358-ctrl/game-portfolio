@@ -115,3 +115,60 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+.modal-binary-stars .binary-case-study > section {
+  padding-block: 18px;
+}
+
+.binary-case-study .case-image {
+  margin: 0;
+}
+
+.binary-case-study .case-image-grid {
+  gap: 10px 14px;
+}
+
+.binary-case-study .case-image > a {
+  display: block;
+}
+
+.binary-case-study .case-image figcaption {
+  margin-top: 6px;
+}
+
+.binary-case-study .binary-focus-shot > a {
+  aspect-ratio: 2.5;
+  overflow: hidden;
+}
+
+.binary-case-study .binary-focus-shot img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  transform: scale(1.28);
+  transform-origin: center 58%;
+}
+
+.binary-case-study .binary-compact-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+
+.binary-case-study .binary-compact-grid img {
+  height: clamp(80px, 12vw, 138px);
+  object-fit: contain;
+  border: 0;
+}
+
+.binary-case-study .binary-wide-shot {
+  grid-column: 1 / -1;
+}
+
+.binary-case-study .binary-wide-shot img {
+  height: auto;
+}
+
+@media (max-width: 620px) {
+  .binary-case-study .binary-compact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

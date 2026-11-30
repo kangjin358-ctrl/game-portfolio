@@ -96,6 +96,7 @@ export function binaryStarsProject(lang) {
       })),
       {
         heading: chinese ? "关卡组件" : "Level components",
+        compact: true,
         body: chinese
           ? "屋顶路线由平台、栏杆和管道组成。固定锚点、按钮、红色机关平台、存档灯柱和出口门框各自承担不同的交互功能。"
           : "Platforms, railings, and pipes form the rooftop environment. Anchors, buttons, red moving platforms, checkpoints, and exit doors each serve a distinct gameplay purpose.",
@@ -113,6 +114,7 @@ export function binaryStarsProject(lang) {
       },
       {
         heading: chinese ? "成品美术与实机效果" : "Production art and gameplay captures",
+        compact: true,
         body: chinese
           ? "红蓝角色动画、城市前景组件和交互物件已导入 Unity。第一章截图展示了固定锚点、按钮、红色机关平台与存档灯柱，第二章截图展示场景整体效果。"
           : "The red and blue character animations, foreground art, and interactive props were integrated into Unity. Chapter 1 captures show the anchor, button, red moving platform, and checkpoint lamp. Chapter 2 shows the wider environment.",
@@ -131,15 +133,15 @@ export function binaryStarsProject(lang) {
 export function BinaryStarsCaseStudy({ project, assetPath }) {
   return (
     <div className="case-study binary-case-study">
-      {project.sections.map(({ heading, body, items, fullWidth, comparison }) => (
+      {project.sections.map(({ heading, body, items, fullWidth, comparison, compact }) => (
         <section key={heading}>
           <h3>{heading}</h3>
           {body && <p className="binary-case-copy">{body}</p>}
-          {items && <div className={fullWidth ? "binary-case-board" : `case-image-grid${comparison ? " binary-iteration-grid" : ""}`}>
+          {items && <div className={fullWidth ? "binary-case-board" : `case-image-grid${comparison ? " binary-iteration-grid" : ""}${compact ? " binary-compact-grid" : ""}`}>
             {items.map(([file, label, note]) => {
               const src = assetPath(`/binary-stars/${file}`)
               return (
-                <figure className="case-image" key={file}>
+                <figure className={`case-image${file.startsWith("chapter-1-gameplay") ? " binary-focus-shot" : ""}${file === "Chapter02-applied.png" ? " binary-wide-shot" : ""}`} key={file}>
                   <a href={src} target="_blank" rel="noreferrer">
                     <img src={src} alt={label} loading="lazy" decoding="async" />
                   </a>

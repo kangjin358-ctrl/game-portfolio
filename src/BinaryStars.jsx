@@ -20,7 +20,27 @@ export function binaryStarsProject(lang) {
     contributions: chinese
       ? ["制作角色美术与动画", "制作关卡美术素材", "设计早期界面概念，最终版本未采用"]
       : ["Created character artwork and animations.", "Produced level art assets.", "Designed early UI concepts that were cut from the final build."],
-    teamLabel: chinese ? "三人 Game Jam 团队" : "Three-person Game Jam team",
+    teamLabel: chinese ? "团队分工与联系" : "Team contributions & contact",
+    team: [
+      {
+        name: "Jin Kang",
+        role: chinese ? "游戏美术" : "Game Art",
+        contribution: chinese ? "制作角色美术、角色动画和关卡美术素材。" : "Created the character artwork, character animations, and level art assets.",
+        email: "m13701714139@163.com",
+      },
+      {
+        name: "Yu HuaiGu",
+        role: chinese ? "游戏策划与关卡设计" : "Game & Level Design",
+        contribution: chinese ? "负责双人合作玩法的设计，以及关卡布局与挑战设计。" : "Designed the two-player co-op gameplay, level layouts, and challenges.",
+        email: "paddy521@qq.com",
+      },
+      {
+        name: "Lyu Pinyi",
+        role: chinese ? "游戏开发与前端" : "Game Development & Front End",
+        contribution: chinese ? "负责游戏功能的开发，以及前端界面和交互的实现。" : "Implemented game functionality, front-end interfaces, and interactions.",
+        email: "lvpinyitony@163.com",
+      },
+    ],
     sections: [
       {
         heading: chinese ? "设计参考" : "Design references",
@@ -60,9 +80,18 @@ export function binaryStarsProject(lang) {
 export function BinaryStarsCaseStudy({ project, assetPath }) {
   return (
     <div className="case-study">
-      <section className="case-highlight">
-        <span className="kicker">{project.teamLabel}</span>
-        <p>Lyu Pinyi / Kang Jin / HuaiGu</p>
+      <section className="team-contributions">
+        <h3>{project.teamLabel}</h3>
+        <div className="case-grid">
+          {project.team.map(({ name, role, contribution, email }) => (
+            <article key={email}>
+              <span className="credit-role">{role}</span>
+              <h4>{name}</h4>
+              <p>{contribution}</p>
+              <a style={{ overflowWrap: "anywhere", color: "inherit" }} href={`mailto:${email}`}>{email}</a>
+            </article>
+          ))}
+        </div>
       </section>
       {project.sections.map(({ heading, items }) => (
         <section key={heading}>

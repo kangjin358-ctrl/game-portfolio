@@ -212,20 +212,23 @@ function DogCaseStudy({project,tr}){
 
 function ProjectModal({project,close,tr}){
   useEffect(()=>{const escape=e=>e.key==="Escape"&&close();addEventListener("keydown",escape);return()=>removeEventListener("keydown",escape)},[close])
-  const detailVideo = project.detailVideo ?? project.video
+  const detailVideos = project.id === "hammer" ? [] : [
+    { url: project.video, label: "GAMEPLAY VIDEO" },
+    { url: project.detailVideo, label: "PROJECT VIDEO" },
+  ].filter(({ url }) => url)
   return <div className="modal-backdrop" onMouseDown={close}><article className={`modal modal-${project.id}`} onMouseDown={e=>e.stopPropagation()}>
     <button className="modal-close" onClick={close} aria-label="Close project">×</button><span className="kicker">{project.role} · {project.year}</span>
     {project.logo?<img className="modal-logo" src={project.logo} alt="Before the Hammer Falls"/>:<h2>{project.title}</h2>}
     <p className="modal-type">{project.type}</p><p className="modal-lead">{project.description}</p><ToolIcons tools={project.tools}/>
-    {detailVideo && project.id !== "hammer" && (
-      <section className="project-video">
-        <span className="kicker">{tr(project.id === "binary-stars" ? "PROJECT VIDEO" : "GAMEPLAY VIDEO")}</span>
+    {detailVideos.map(({ url, label }) => (
+      <section className="project-video" key={label}>
+        <span className="kicker">{tr(label)}</span>
         <div className="video-frame">
-          <iframe src={videoEmbedSrc(detailVideo)} title={`${project.title} video`} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+          <iframe src={videoEmbedSrc(url)} title={`${project.title} · ${tr(label)}`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
         </div>
-        <a href={detailVideo} target="_blank" rel="noreferrer">{tr("Watch on YouTube ↗")}</a>
+        <a href={url} target="_blank" rel="noreferrer">{tr("Watch on YouTube ↗")}</a>
       </section>
-    )}
+    ))}
     <h3>{tr("My contribution")}</h3><ul>{project.contributions.map(item=><li key={item}>{item}</li>)}</ul>
     {project.teamContributions && (
       <section className="team-contributions">

@@ -44,19 +44,25 @@ export function binaryStarsProject(lang) {
       {
         heading: chinese ? "游戏介绍" : "Game overview",
         fullWidth: true,
-        items: [["HowToPlay-applied.png", chinese ? "Unity 实机画面 · 教学关" : "Unity gameplay capture · Tutorial"]],
+        items: [["chapter-1-gameplay.png", chinese ? "第一章实机 · 红蓝角色与屋顶平台" : "Chapter 1 gameplay · Two players on the rooftop"]],
         body: chinese
           ? "BINARY STARS 是一款为 Game Jam 制作的同屏双人平台游戏。两名玩家分别控制红、蓝角色，共享一条生命。城市屋顶之间的落差与间隙，让两人必须把彼此的站位纳入每次移动的计划。"
           : "BINARY STARS is a same-screen co-op platformer made for a game jam. Players control the red and blue characters and share one life. Gaps and changes in height across the city rooftops make each player's position part of the other's route.",
       },
       {
         heading: chinese ? "游戏机制" : "Game mechanics",
+        items: [
+          ["Chapter01-anchor.png", chinese ? "固定锚点的作用范围" : "A fixed anchor and its interaction range"],
+          ["Chapter01-interactives.png", chinese ? "按钮、机关平台和存档点" : "Button, moving platforms, and checkpoint"],
+        ],
         body: chinese
           ? "推与拉是核心操作。对搭档使用时，可以把对方拉近或推远，帮他们调整位置。对固定锚点使用时，移动的是自己的角色，可以借力跃过平台间隙。两人共享生命，因此需要先确认对方站稳，再执行有风险的移动。"
           : "Push and pull are the core actions. Target your partner to bring them closer or send them farther away. Target a fixed anchor to launch your own character across a gap. With one shared life, both players need to check each other's position before attempting a risky move.",
       },
       {
         heading: chinese ? "游戏流程" : "Gameplay flow",
+        fullWidth: true,
+        items: [["chapter-1-overview.png", chinese ? "第一章全景" : "Chapter 1 level overview", chinese ? "从起始平台观察锚点、机关平台、存档点与出口的相对位置。" : "The overview shows how the starting platform, anchors, moving platforms, checkpoint, and exit relate to one another."]],
         body: chinese
           ? "观察前方平台和锚点 → 商量谁先行动 → 用推拉移动搭档，或借锚点完成跳跃 → 两人在下一处平台会合 → 一起到达终点。"
           : "Read the platforms and anchors ahead → decide who moves first → push or pull your partner, or launch from an anchor → regroup on the next platform → reach the finish together.",
@@ -76,29 +82,45 @@ export function binaryStarsProject(lang) {
       {
         heading: chinese ? "美术迭代" : "Art iterations",
         body: chinese
-          ? "把三轮探索按角色、背景和组件并排对照，再看这些设计如何落到 Unity 的实际关卡中。"
-          : "Compare the three passes for characters, backgrounds, and components, then see the production artwork in the Unity levels.",
+          ? "用三轮上色素材对照角色待机帧和第一章城市背景，再看这些设计如何落到 Unity 关卡中。"
+          : "Compare three colour passes of the idle sprites and Chapter 1 skyline, then see the production artwork in Unity.",
       },
       ...[
-        ["characters", "角色与动作", "Characters and movement", "从角色造型到动作分解，对照轮廓与姿态的变化。", "Compare silhouette and pose from character concepts through to movement studies."],
-        ["backgrounds", "城市背景", "City backgrounds", "对照三轮城市轮廓和建筑层次，观察前景平台与远景的区分。", "Compare skyline shapes and building layers across the three passes."],
-        ["components", "平台与交互组件", "Platforms and interactive components", "对照关卡物件的造型，最后一轮集中展示屋顶、栏杆和管道组件。", "Compare level-object shapes through to the rooftop platforms, railings, and pipes in the third pass."],
+        ["idle", "角色待机动画", "Character idle animation", "同一动作的三个版本，便于对照红蓝角色的轮廓和逐帧姿态。", "The same action across three passes makes changes to silhouettes and poses easier to see."],
+        ["skyline", "第一章城市背景", "Chapter 1 skyline", "同一关卡的三版背景，便于对照建筑层次、远景配色和整体光线。", "Three versions of the same setting show changes in building layers, distant colours, and lighting."],
       ].map(([file, zhTitle, enTitle, zhBody, enBody]) => ({
         heading: chinese ? zhTitle : enTitle,
         body: chinese ? zhBody : enBody,
         comparison: true,
-        items: [1, 2, 3].map(version => [`v${version}-${file}.png`, `V${version}`]),
+        items: [1, 2, 3].map(version => [`${file}-v${version}.png`, `V${version}`]),
       })),
+      {
+        heading: chinese ? "关卡组件" : "Level components",
+        body: chinese
+          ? "屋顶路线由平台、栏杆和管道组成。固定锚点、按钮、红色机关平台、存档灯柱和出口门框各自承担不同的交互功能。"
+          : "Platforms, railings, and pipes form the rooftop environment. Anchors, buttons, red moving platforms, checkpoints, and exit doors each serve a distinct gameplay purpose.",
+        comparison: true,
+        items: [
+          ["foreground_platform.png", chinese ? "屋顶平台" : "Rooftop platform"],
+          ["foreground_railing.png", chinese ? "栏杆" : "Railing"],
+          ["foreground_pipe.png", chinese ? "管道" : "Pipe"],
+          ["anchor.png", chinese ? "固定锚点" : "Fixed anchor"],
+          ["interactive_button-pressed.png", chinese ? "按钮按下状态" : "Pressed button"],
+          ["interactive_red-platform.png", chinese ? "红色机关平台" : "Red moving platform"],
+          ["interactive_checkpoint.png", chinese ? "存档灯柱" : "Checkpoint lamp"],
+          ["interactive_exit-door.png", chinese ? "出口门框" : "Exit door"],
+        ],
+      },
       {
         heading: chinese ? "成品美术与实机效果" : "Production art and gameplay captures",
         body: chinese
           ? "红蓝角色动画、城市前景组件和交互物件已导入 Unity。第一章截图展示了固定锚点、按钮、红色机关平台与存档灯柱，第二章截图展示场景整体效果。"
           : "The red and blue character animations, foreground art, and interactive props were integrated into Unity. Chapter 1 captures show the anchor, button, red moving platform, and checkpoint lamp. Chapter 2 shows the wider environment.",
         items: [
-          ["run-frames.png", chinese ? "成品角色 · 跑步逐帧" : "Production character art · Run frames"],
-          ["anchor.png", chinese ? "成品组件 · 固定锚点" : "Production prop · Fixed anchor"],
-          ["Chapter01-anchor.png", chinese ? "第一章实机 · 锚点" : "Chapter 1 capture · Anchor"],
-          ["Chapter01-interactives.png", chinese ? "第一章实机 · 机关与存档点" : "Chapter 1 capture · Interactive props and checkpoint"],
+          ["run-red-00.png", chinese ? "红色角色 · 跑步关键帧 1" : "Red character · Run frame 1"],
+          ["run-red-04.png", chinese ? "红色角色 · 跑步关键帧 5" : "Red character · Run frame 5"],
+          ["run-blue-00.png", chinese ? "蓝色角色 · 跑步关键帧 1" : "Blue character · Run frame 1"],
+          ["run-blue-04.png", chinese ? "蓝色角色 · 跑步关键帧 5" : "Blue character · Run frame 5"],
           ["Chapter02-applied.png", chinese ? "第二章实机 · 城市场景" : "Chapter 2 capture · City environment"],
         ],
       },

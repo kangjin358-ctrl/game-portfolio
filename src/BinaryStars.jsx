@@ -5,6 +5,13 @@ const videos = {
 
 const figmaPortfolio = "https://www.figma.com/design/Kz078osXlaRYe1DS7l7FeH/?node-id=975-75"
 
+const actionLoops = {
+  "action-v1-idle.png": { frames: 3, width: 146, height: 156, duration: 0.75 },
+  "action-v1-run.png": { frames: 8, width: 396, height: 156, duration: 0.8 },
+  "action-v2-idle.png": { frames: 2, width: 138, height: 168, duration: 0.7 },
+  "action-v2-run.png": { frames: 4, width: 274, height: 168, duration: 0.5 },
+}
+
 export function binaryStarsProject(lang) {
   const chinese = lang === "zh"
   return {
@@ -96,15 +103,19 @@ export function binaryStarsProject(lang) {
           : "From character silhouette and colour iterations to the production animations in Unity.",
       },
       ...[1, 2].map(version => ({
-        heading: chinese ? `V${version} 角色动作帧` : `V${version} character action frames`,
-        body: chinese ? "原始动作帧序列，可点击放大查看。" : "Click the original frame sequences to inspect them at full size.",
+        heading: chinese ? `V${version} 角色动作` : `V${version} character animations`,
+        body: chinese ? "待机和跑步循环播放，点击可查看原始帧序列。" : "Idle and run loop automatically. Click a preview to inspect the original frames.",
         comparison: true,
         compact: true,
         items: [
           ["idle", "待机", "Idle"],
           ["run", "跑步", "Run"],
           ...(version === 2 ? [["jump", "跳跃", "Jump"], ["fall", "下落", "Fall"]] : []),
-        ].map(([action, zh, en]) => [`action-v${version}-${action}.png`, chinese ? zh : en]),
+        ].map(([action, zh, en]) => {
+          const file = `action-v${version}-${action}.png`
+          const name = chinese ? zh : en
+          return [file, actionLoops[file] ? name : (chinese ? `${name} · 单帧姿势` : `${name} · Single pose`)]
+        }),
       })),
       {
         heading: chinese ? "成品角色动画" : "Production character animations",
@@ -158,18 +169,21 @@ export function BinaryStarsCaseStudy({ project, assetPath }) {
           <h3>{heading}</h3>
           {body && <p className="binary-case-copy">{body}</p>}
           {items && <div className={fullWidth ? "binary-case-board" : `case-image-grid${comparison ? " binary-iteration-grid" : ""}${compact ? " binary-compact-grid" : ""}${referenceGallery ? " binary-reference-grid" : ""}`}>
-            {items.map(([file, label, note, pairedFile]) => {
+            {items.map(([file, label, note]) => {
               const src = assetPath(`/binary-stars/${file}`)
+              const loop = actionLoops[file]
               return (
                 <figure className={`case-image${file.startsWith("chapter-1-gameplay") ? " binary-focus-shot" : ""}${file === "Chapter02-applied.png" ? " binary-wide-shot" : ""}`} key={file}>
-                  {pairedFile ? (
-                    <div className="binary-sprite-pair">
-                      {[file, pairedFile].map((sprite, index) => (
-                        <a key={sprite} href={assetPath(`/binary-stars/${sprite}`)} target="_blank" rel="noreferrer">
-                          <img src={assetPath(`/binary-stars/${sprite}`)} alt={`${label} · P${index + 1}`} loading="lazy" decoding="async" />
-                        </a>
-                      ))}
-                    </div>
+                  {loop ? (
+                    <a href={src} target="_blank" rel="noreferrer" aria-label={label}>
+                      <div className="binary-action-loop" style={{
+                        aspectRatio: `${loop.width / loop.frames} / ${loop.height}`,
+                        backgroundImage: `url("${src}")`,
+                        backgroundSize: `${loop.frames * 100}% 100%`,
+                        animationTimingFunction: `steps(${loop.frames}, jump-none)`,
+                        animationDuration: `${loop.duration}s`,
+                      }} />
+                    </a>
                   ) : file.endsWith(".gif") ? (
                     <div className="binary-animation-preview">
                       <img src={src} alt={label} loading="lazy" decoding="async" />

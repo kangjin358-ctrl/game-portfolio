@@ -208,3 +208,20 @@
   margin-top: -11%;
   border: 0;
 }
+.binary-action-loop {
+  height: clamp(80px, 12vw, 138px);
+  margin-inline: auto;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  animation-name: binary-action-frames;
+  animation-iteration-count: infinite;
+}
+
+@keyframes binary-action-frames {
+  from { background-position: 0 0; }
+  to { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binary-action-loop { animation: none; }
+}

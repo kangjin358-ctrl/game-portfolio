@@ -198,3 +198,13 @@
 .binary-case-study .binary-pixel-preview {
   image-rendering: pixelated;
 }
+.binary-case-study .binary-animation-preview {
+  overflow: hidden;
+  background: #29323d;
+}
+
+.binary-case-study .binary-animation-preview img {
+  clip-path: inset(16% 0 0);
+  margin-top: -11%;
+  border: 0;
+}

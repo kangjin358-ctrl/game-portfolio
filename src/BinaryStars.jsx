@@ -3,6 +3,8 @@ const videos = {
   detail: "https://youtu.be/9kNwXgHKpcw",
 }
 
+const figmaPortfolio = "https://www.figma.com/design/Kz078osXlaRYe1DS7l7FeH/?node-id=975-75"
+
 export function binaryStarsProject(lang) {
   const chinese = lang === "zh"
   return {
@@ -11,6 +13,8 @@ export function binaryStarsProject(lang) {
     cover: "/binary-stars/cover-textless.png",
     video: videos.gameplay,
     detailVideo: videos.detail,
+    portfolioHeading: chinese ? "Figma 作品集排版" : "Figma portfolio layout",
+    portfolioLink: chinese ? "在 Figma 打开原始排版 ↗" : "Open the original layout in Figma ↗",
     type: chinese ? "双人合作平台游戏 · Game Jam" : "Two-player co-op platformer · Game Jam",
     role: chinese ? "角色美术、动画与关卡素材" : "Character Art, Animation & Level Assets",
     tools: "Unity · Figma · Procreate",
@@ -83,11 +87,11 @@ export function binaryStarsProject(lang) {
       {
         heading: chinese ? "美术迭代" : "Art iterations",
         body: chinese
-          ? "对照三轮角色待机素材和三个关卡各自的背景迭代，再看成品在 Unity 中的效果。"
-          : "Compare three passes of the idle sprites and all three level backgrounds, then see the production artwork in Unity.",
+          ? "从角色轮廓和配色的迭代，到 Unity 中的成品角色动画。"
+          : "From character silhouette and colour iterations to the production animations in Unity.",
       },
       ...[
-        ["idle", "角色待机动画", "Character idle animation", "同一动作的三个版本，便于对照红蓝角色的轮廓和逐帧姿态。", "The same action across three passes makes changes to silhouettes and poses easier to see."],
+        ["idle", "角色待机帧迭代", "Idle sprite iterations", "三版待机素材用于对照红蓝角色的轮廓与姿态。", "Three versions of the idle sprites show changes to the red and blue characters' silhouettes and poses."],
       ].map(([file, zhTitle, enTitle, zhBody, enBody]) => ({
         heading: chinese ? zhTitle : enTitle,
         body: chinese ? zhBody : enBody,
@@ -98,11 +102,18 @@ export function binaryStarsProject(lang) {
           ["idle-v3-red.png", "V3", null, "idle-v3-blue.png"],
         ],
       })),
-      ...[1, 2, 3].map(level => ({
-        heading: chinese ? `关卡 ${level} · 背景迭代` : `Level ${level} · Background iterations`,
-        comparison: true,
-        items: [1, 2, 3].map(version => [`level-${level}-v${version}.png`, `V${version}`]),
-      })),
+      {
+        heading: chinese ? "成品角色动画" : "Production character animations",
+        body: chinese
+          ? "以 Unity 导出的红蓝角色透明帧制作循环预览。跳跃和下落展示姿势，实际位移由游戏控制。"
+          : "Looping previews use the original transparent Unity sprites for both players. Jump and fall show the poses, while the game controls movement.",
+        items: [
+          ["animation-idle.gif", chinese ? "待机 · 4 帧" : "Idle · 4 frames"],
+          ["animation-run.gif", chinese ? "跑步 · 8 帧" : "Run · 8 frames"],
+          ["animation-jump.gif", chinese ? "跳跃 · 2 帧" : "Jump · 2 frames"],
+          ["animation-fall.gif", chinese ? "下落 · 2 帧" : "Fall · 2 frames"],
+        ],
+      },
       {
         heading: chinese ? "关卡组件" : "Level components",
         compact: true,
@@ -128,10 +139,6 @@ export function binaryStarsProject(lang) {
           ? "红蓝角色动画、城市前景组件和交互物件已导入 Unity。第一章截图展示了固定锚点、按钮、红色机关平台与存档灯柱，第二章截图展示场景整体效果。"
           : "The red and blue character animations, foreground art, and interactive props were integrated into Unity. Chapter 1 captures show the anchor, button, red moving platform, and checkpoint lamp. Chapter 2 shows the wider environment.",
         items: [
-          ["run-red-00.png", chinese ? "红色角色 · 跑步关键帧 1" : "Red character · Run frame 1"],
-          ["run-red-04.png", chinese ? "红色角色 · 跑步关键帧 5" : "Red character · Run frame 5"],
-          ["run-blue-00.png", chinese ? "蓝色角色 · 跑步关键帧 1" : "Blue character · Run frame 1"],
-          ["run-blue-04.png", chinese ? "蓝色角色 · 跑步关键帧 5" : "Blue character · Run frame 5"],
           ["Chapter02-applied.png", chinese ? "第二章实机 · 城市场景" : "Chapter 2 capture · City environment"],
         ],
       },
@@ -159,6 +166,10 @@ export function BinaryStarsCaseStudy({ project, assetPath }) {
                         </a>
                       ))}
                     </div>
+                  ) : file.endsWith(".gif") ? (
+                    <div className="binary-animation-preview">
+                      <img src={src} alt={label} loading="lazy" decoding="async" />
+                    </div>
                   ) : (
                     <a href={src} target="_blank" rel="noreferrer">
                       <img className={file.startsWith("idle-v") ? "binary-pixel-preview" : undefined} src={src} alt={label} loading="lazy" decoding="async" />
@@ -174,6 +185,10 @@ export function BinaryStarsCaseStudy({ project, assetPath }) {
           </div>}
         </section>
       ))}
+      <section>
+        <h3>{project.portfolioHeading}</h3>
+        <a href={figmaPortfolio} target="_blank" rel="noreferrer">{project.portfolioLink}</a>
+      </section>
     </div>
   )
 }

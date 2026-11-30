@@ -69,6 +69,7 @@ export function binaryStarsProject(lang) {
       },
       {
         heading: chinese ? "游戏灵感" : "Game inspiration",
+        referenceGallery: true,
         body: chinese
           ? "《森林冰火人》的颜色区分让两名玩家容易辨认各自的角色。《毛线小精灵 2》用一根线把搭档变成可以借力的支点，启发了角色间的推拉配合。美术参考了《死亡细胞》清晰的平台轮廓，以及《空洞骑士》泪水之城的冷色光线与层叠建筑。"
           : "Fireboy and Watergirl uses colour to distinguish the two players, while Unravel Two turns a partner into an anchor through its shared thread. For the city artwork, Dead Cells informed the clear platform silhouettes, and Hollow Knight's City of Tears informed the cool lighting and layered architecture.",
@@ -133,11 +134,11 @@ export function binaryStarsProject(lang) {
 export function BinaryStarsCaseStudy({ project, assetPath }) {
   return (
     <div className="case-study binary-case-study">
-      {project.sections.map(({ heading, body, items, fullWidth, comparison, compact }) => (
+      {project.sections.map(({ heading, body, items, fullWidth, comparison, compact, referenceGallery }) => (
         <section key={heading}>
           <h3>{heading}</h3>
           {body && <p className="binary-case-copy">{body}</p>}
-          {items && <div className={fullWidth ? "binary-case-board" : `case-image-grid${comparison ? " binary-iteration-grid" : ""}${compact ? " binary-compact-grid" : ""}`}>
+          {items && <div className={fullWidth ? "binary-case-board" : `case-image-grid${comparison ? " binary-iteration-grid" : ""}${compact ? " binary-compact-grid" : ""}${referenceGallery ? " binary-reference-grid" : ""}`}>
             {items.map(([file, label, note]) => {
               const src = assetPath(`/binary-stars/${file}`)
               return (

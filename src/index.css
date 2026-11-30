@@ -172,3 +172,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.binary-case-study .binary-iteration-grid:not(.binary-compact-grid) {
+  align-items: start;
+}
+
+.binary-case-study .binary-iteration-grid:not(.binary-compact-grid) img {
+  height: clamp(110px, 19vw, 190px);
+  object-fit: contain;
+  background: #c5dced;
+}
+
+.binary-case-study .binary-reference-grid img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}

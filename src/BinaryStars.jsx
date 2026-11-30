@@ -90,17 +90,16 @@ export function binaryStarsProject(lang) {
           ? "从角色轮廓和配色的迭代，到 Unity 中的成品角色动画。"
           : "From character silhouette and colour iterations to the production animations in Unity.",
       },
-      ...[
-        ["idle", "角色待机帧迭代", "Idle sprite iterations", "三版待机素材用于对照红蓝角色的轮廓与姿态。", "Three versions of the idle sprites show changes to the red and blue characters' silhouettes and poses."],
-      ].map(([file, zhTitle, enTitle, zhBody, enBody]) => ({
-        heading: chinese ? zhTitle : enTitle,
-        body: chinese ? zhBody : enBody,
+      ...[1, 2].map(version => ({
+        heading: chinese ? `V${version} 角色动作帧` : `V${version} character action frames`,
+        body: chinese ? "原始动作帧序列，可点击放大查看。" : "Click the original frame sequences to inspect them at full size.",
         comparison: true,
+        compact: true,
         items: [
-          [`${file}-v1.png`, "V1"],
-          [`${file}-v2.png`, "V2"],
-          ["idle-v3-red.png", "V3", null, "idle-v3-blue.png"],
-        ],
+          ["idle", "待机", "Idle"],
+          ["run", "跑步", "Run"],
+          ...(version === 2 ? [["jump", "跳跃", "Jump"], ["fall", "下落", "Fall"]] : []),
+        ].map(([action, zh, en]) => [`action-v${version}-${action}.png`, chinese ? zh : en]),
       })),
       {
         heading: chinese ? "成品角色动画" : "Production character animations",
